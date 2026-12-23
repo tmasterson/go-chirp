@@ -72,8 +72,8 @@ type LiveProtocol interface {
 }
 
 type ModelAdapter interface {
-	DecodeMemory(Image) (radio.Memory, error)
-	EncodeMemory(Image, radio.Memory) (Image, error)
+	DecodeMemories(Image) ([]radio.Memory, error)
+	EncodeMemories(Image, []radio.Memory) (Image, error)
 	DecodeSettings(Image) ([]radio.Setting, error)
 	EncodeSettings(Image, []radio.Setting) (Image, error)
 }
@@ -194,11 +194,13 @@ func NewBuiltinRegistry() *Registry {
 		{Descriptor: Descriptor{
 			Identity: radio.Identity{Vendor: "Generic", Model: "CSV"},
 			Formats:  []string{"csv"},
-		}, Probe: filenameProbe{extension: ".csv", basename: "Generic_CSV.csv"}},
+		}, Probe: filenameProbe{extension: ".csv", basename: "Generic_CSV.csv"},
+			ImageCodec: csvCodec{}, Adapter: csvAdapter{}},
 		{Descriptor: Descriptor{
 			Identity: radio.Identity{Vendor: "Baofeng", Model: "UV-5R"},
 			Formats:  []string{"img"},
-		}, Probe: filenameProbe{extension: ".img", basename: "Baofeng_UV-5R.img"}},
+		}, Probe: filenameProbe{extension: ".img", basename: "Baofeng_UV-5R.img"},
+			ImageCodec: uv5rCodec{}, Protocol: uv5rProtocol{}, Adapter: uv5rAdapter{}},
 		{Descriptor: Descriptor{
 			Identity: radio.Identity{Vendor: "Yaesu", Model: "FTM-300DR"},
 			Formats:  []string{"img"},

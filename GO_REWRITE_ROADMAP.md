@@ -488,8 +488,8 @@ practical, and preserve these IDs in issue titles and commit messages.
 | [x] | M1.5-02 | Implement a deterministic built-in driver registry and ranked detection API. | M1.5-01 | Registry output is stable and ambiguous detection returns candidates/reasons. |
 | [x] | M1.5-03 | Specify the versioned image envelope, checksum, metadata boundary, and legacy read path. | M1-03, M1.5-01 | Format specification and compatibility tests exist. |
 | [x] | M1.5-04 | Create fixture manifests for driver ID, source format, expected fields, and round-trip policy. | M0-02, M1-05 | All pilot fixtures are discoverable from the manifest. |
-| [ ] | M1.5-05 | Port one simple file-backed driver through the separated interfaces. | M1.5-01–04 | Detection, decode, edit, encode, and malformed-input tests pass. |
-| [ ] | M1.5-06 | Port one clone driver with fake-transport protocol tests. | M1.5-01–05 | Download/upload traces and image round-trip tests pass without hardware. |
+| [x] | M1.5-05 | Port one simple file-backed driver through the separated interfaces. | M1.5-01–04 | Detection, decode, edit, encode, and malformed-input tests pass. |
+| [x] | M1.5-06 | Port one clone driver with fake-transport protocol tests. | M1.5-01–05 | Download/upload traces and image round-trip tests pass without hardware. |
 
 ### M2 — CLI and pilot drivers
 
