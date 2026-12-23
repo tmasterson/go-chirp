@@ -474,20 +474,20 @@ practical, and preserve these IDs in issue titles and commit messages.
 
 | Status | ID | Step | Depends on | Completion evidence |
 | --- | --- | --- | --- | --- |
-| [ ] | M1-01 | Add the Go module, formatting, vet/static-analysis, test, race, and fuzz commands. | M0-05 | CI runs the commands on a minimal core package. |
-| [ ] | M1-02 | Implement typed radio identity, memory, feature, tone, mode, setting, warning, and error models. | M0-02 | Model tests cover representative existing values and validation failures. |
-| [ ] | M1-03 | Implement bounded byte readers/writers, checksums, and memory-map primitives. | M1-02 | Unit tests cover bounds, endianness, truncation, and checksum errors. |
-| [ ] | M1-04 | Define `Transport` with deadlines, cancellation, tracing, and a deterministic fake. | M1-01 | Protocol tests can run without a serial device. |
-| [ ] | M1-05 | Build the Python-vs-Go comparison harness for decoded fields and raw bytes. | M1-02, M1-03 | Harness reports field-level and byte-range differences. |
+| [x] | M1-01 | Add the Go module, formatting, vet/static-analysis, test, race, and fuzz commands. | M0-05 | CI runs the commands on a minimal core package. |
+| [x] | M1-02 | Implement typed radio identity, memory, feature, tone, mode, setting, warning, and error models. | M0-02 | Model tests cover representative existing values and validation failures. |
+| [x] | M1-03 | Implement bounded byte readers/writers, checksums, and memory-map primitives. | M1-02 | Unit tests cover bounds, endianness, truncation, and checksum errors. |
+| [x] | M1-04 | Define `Transport` with deadlines, cancellation, tracing, and a deterministic fake. | M1-01 | Protocol tests can run without a serial device. |
+| [x] | M1-05 | Build the Python-vs-Go comparison harness for decoded fields and raw bytes. | M1-02, M1-03 | Harness reports field-level and byte-range differences. |
 
 ### M1.5 — driver SDK and image contract
 
 | Status | ID | Step | Depends on | Completion evidence |
 | --- | --- | --- | --- | --- |
-| [ ] | M1.5-01 | Define `Descriptor`, `Probe`, `ImageCodec`, `LiveProtocol`, and `ModelAdapter` interfaces. | M1-02, M1-04 | Interface review confirms no GTK or CLI dependencies. |
-| [ ] | M1.5-02 | Implement a deterministic built-in driver registry and ranked detection API. | M1.5-01 | Registry output is stable and ambiguous detection returns candidates/reasons. |
-| [ ] | M1.5-03 | Specify the versioned image envelope, checksum, metadata boundary, and legacy read path. | M1-03, M1.5-01 | Format specification and compatibility tests exist. |
-| [ ] | M1.5-04 | Create fixture manifests for driver ID, source format, expected fields, and round-trip policy. | M0-02, M1-05 | All pilot fixtures are discoverable from the manifest. |
+| [x] | M1.5-01 | Define `Descriptor`, `Probe`, `ImageCodec`, `LiveProtocol`, and `ModelAdapter` interfaces. | M1-02, M1-04 | Interface review confirms no GTK or CLI dependencies. |
+| [x] | M1.5-02 | Implement a deterministic built-in driver registry and ranked detection API. | M1.5-01 | Registry output is stable and ambiguous detection returns candidates/reasons. |
+| [x] | M1.5-03 | Specify the versioned image envelope, checksum, metadata boundary, and legacy read path. | M1-03, M1.5-01 | Format specification and compatibility tests exist. |
+| [x] | M1.5-04 | Create fixture manifests for driver ID, source format, expected fields, and round-trip policy. | M0-02, M1-05 | All pilot fixtures are discoverable from the manifest. |
 | [ ] | M1.5-05 | Port one simple file-backed driver through the separated interfaces. | M1.5-01–04 | Detection, decode, edit, encode, and malformed-input tests pass. |
 | [ ] | M1.5-06 | Port one clone driver with fake-transport protocol tests. | M1.5-01–05 | Download/upload traces and image round-trip tests pass without hardware. |
 

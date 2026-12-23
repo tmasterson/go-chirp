@@ -1,0 +1,31 @@
+name: Go
+
+on:
+  push:
+    paths:
+      - "**.go"
+      - "go.mod"
+      - "Makefile"
+      - ".github/workflows/go.yml"
+  pull_request:
+    paths:
+      - "**.go"
+      - "go.mod"
+      - "Makefile"
+      - ".github/workflows/go.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          check-latest: true
+      - run: make check
+      - run: make race
+      - run: make fuzz

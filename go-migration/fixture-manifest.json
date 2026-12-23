@@ -1,0 +1,53 @@
+[
+  {
+    "driver_id": "Generic_CSV",
+    "path": "tests/images/Generic_CSV.csv",
+    "source_format": "csv",
+    "expected_fields": [
+      "memory.number",
+      "memory.frequency_hz",
+      "memory.name",
+      "memory.mode",
+      "settings"
+    ],
+    "round_trip_policy": "canonical-csv"
+  },
+  {
+    "driver_id": "Baofeng_UV-5R",
+    "path": "tests/images/Baofeng_UV-5R.img",
+    "source_format": "legacy-img",
+    "expected_fields": [
+      "memory.frequency_hz",
+      "memory.mode",
+      "memory.tone",
+      "settings"
+    ],
+    "round_trip_policy": "preserve-unknown-bytes"
+  },
+  {
+    "driver_id": "Yaesu_FTM-300DR",
+    "path": "tests/images/Yaesu_FTM-300DR.img",
+    "source_format": "legacy-img",
+    "expected_fields": [
+      "memory.frequency_hz",
+      "memory.mode",
+      "memory.tone",
+      "settings",
+      "metadata"
+    ],
+    "round_trip_policy": "preserve-unknown-bytes"
+  },
+  {
+    "driver_id": "Yaesu_FTM-350",
+    "path": "tests/images/Yaesu_FTM-350.img",
+    "source_format": "legacy-img",
+    "expected_fields": [
+      "memory.frequency_hz",
+      "memory.mode",
+      "memory.tone",
+      "settings",
+      "sub_devices"
+    ],
+    "round_trip_policy": "preserve-unknown-bytes"
+  }
+]
