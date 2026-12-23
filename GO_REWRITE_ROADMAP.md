@@ -25,8 +25,8 @@ minimum system GTK/GLib versions for supported distributions.
   each can be tested independently.
 - Make serial operations cancellable, observable, and safe from the UI thread.
 - Reduce startup and idle memory costs without sacrificing driver coverage.
-- Support a maintainable Go toolchain, reproducible builds, and cross-platform
-  packaging where GTK4 is available.
+- Support a maintainable Go toolchain, reproducible builds, and native Linux
+  packaging first, with later Windows/macOS options.
 
 ### Non-goals
 
@@ -464,11 +464,11 @@ practical, and preserve these IDs in issue titles and commit messages.
 
 | Status | ID | Step | Depends on | Completion evidence |
 | --- | --- | --- | --- | --- |
-| [ ] | M0-01 | Record the current Python build, style, unit, driver, and localization commands. | — | Reproducible command log checked into migration notes or an issue. |
-| [ ] | M0-02 | Inventory registered drivers, aliases, formats, protocol families, sub-devices, and test images. | M0-01 | Machine-readable inventory with missing-image and duplicate-ID reports. |
-| [ ] | M0-03 | Classify drivers by migration risk and select four pilot drivers. | M0-02 | Approved pilot list covering file-backed, clone, settings-heavy, and multi-device cases. |
-| [ ] | M0-04 | Capture baseline startup, image load/save, memory use, and representative serial timings. | M0-03 | Versioned baseline report with hardware/fixture details. |
-| [ ] | M0-05 | Decide supported OSes, Go version, GTK4/GLib floor, binding, packaging targets, and license constraints. | M0-03 | Written decision record accepted by maintainers. |
+| [x] | M0-01 | Record the current Python build, style, unit, driver, and localization commands. | — | Reproducible command log checked into migration notes or an issue. |
+| [x] | M0-02 | Inventory registered drivers, aliases, formats, protocol families, sub-devices, and test images. | M0-01 | Machine-readable inventory with missing-image and duplicate-ID reports. |
+| [x] | M0-03 | Classify drivers by migration risk and select four pilot drivers. | M0-02 | Approved pilot list covering file-backed, clone, settings-heavy, and multi-device cases. |
+| [x] | M0-04 | Capture baseline startup, image load/save, memory use, and representative serial timings. | M0-03 | Versioned baseline report with hardware/fixture details. |
+| [x] | M0-05 | Decide supported OSes, Go version, GTK4/GLib floor, binding, packaging targets, and license constraints. | M0-03 | Written decision record accepted by maintainers. |
 
 ### M1 — Go foundation
 
@@ -527,7 +527,8 @@ practical, and preserve these IDs in issue titles and commit messages.
 | [ ] | M4-01 | Migrate file-backed and generic format families. | M2-05, M3-03 | Family coverage and golden tests meet the release threshold. |
 | [ ] | M4-02 | Migrate well-understood serial protocol families. | M4-01 | Protocol traces and hardware validation are recorded. |
 | [ ] | M4-03 | Migrate settings-heavy, multi-device, and hardware-sensitive drivers. | M4-02 | Coverage matrix documents parity or explicit limitations. |
-| [ ] | M4-04 | Add packaging, upgrade paths, crash reporting, and user-facing migration docs. | M3-04, M4-01 | Install/upgrade tests pass on each supported target. |
+| [ ] | M4-04 | Add native Linux packaging, upgrade paths, crash reporting, and user-facing migration docs. | M3-04, M4-01 | Install/upgrade tests pass on supported Debian-family targets. |
+| [ ] | M4-05 | Evaluate Snap and Flatpak packaging and accessibility integration without making either a release dependency. | M4-04 | Screen-reader, device-access, sandbox, and upgrade results are documented with a go/no-go decision. |
 | [ ] | M5-01 | Ship Go GTK and TUI clients alongside Python fallback. | M4-04 | Release artifact contains both paths and fallback guidance. |
 | [ ] | M5-02 | Make Go the default only after coverage and accessibility gates pass. | M4-03, M5-01 | Maintainer approval references coverage and accessibility reports. |
 | [ ] | M6-01 | Fuzz image parsers and run race, performance, and security hardening. | M4-03 | CI reports are clean or documented exceptions are approved. |
@@ -561,9 +562,9 @@ not as a large branch that leaves the application unusable for months.
 4. Define the shared application-service API and prototype one terminal
    memory editor backed by mocked services.
 5. Prototype one accessible GTK4 memory editor backed by the same services.
-6. Validate binding licensing, GTK4 packaging, AT-SPI/Orca behavior, terminal
-   accessibility, and Windows/macOS support before committing to a long-term
-   release plan.
+6. Validate binding licensing, native Linux packaging, AT-SPI/Orca behavior,
+   terminal accessibility, and Windows/macOS support before committing to a
+   long-term release plan; defer Snap/Flatpak until M4-05.
 
 ## Tracking rules
 
