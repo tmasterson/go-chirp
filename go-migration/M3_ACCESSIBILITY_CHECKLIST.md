@@ -43,3 +43,7 @@ Headless verification completed on 2026-12-23 using Xvfb without GLX,
 
 The Xvfb server must be started with `-extension GLX` on this host because
 the default GLX path crashes in the installed Radeon stack.
+
+Manual desktop verification was subsequently completed in MATE with Orca
+enabled; the window controls, memory list, keyboard navigation, high-contrast
+presentation, and error recovery behaved as expected.

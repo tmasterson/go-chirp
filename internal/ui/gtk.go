@@ -1,5 +1,3 @@
-//go:build gtk
-
 package ui
 
 import (
@@ -89,11 +87,15 @@ func (s *Shell) installActions() {
 	save.ConnectActivate(func(_ *glib.Variant) { s.saveAsync() })
 	validate := gio.NewSimpleAction("validate", nil)
 	validate.ConnectActivate(func(_ *glib.Variant) { s.validateDocument() })
+	cancel := gio.NewSimpleAction("cancel", nil)
+	cancel.ConnectActivate(func(_ *glib.Variant) { s.cancelJob() })
 	s.Application.AddAction(open)
 	s.Application.AddAction(save)
 	s.Application.AddAction(validate)
+	s.Application.AddAction(cancel)
 	s.Application.SetAccelsForAction("app.save", []string{"<Control>s"})
 	s.Application.SetAccelsForAction("app.validate", []string{"F6"})
+	s.Application.SetAccelsForAction("app.cancel", []string{"Escape"})
 
 	menu := gio.NewMenu()
 	menu.Append("Open", "app.open")
@@ -132,15 +134,11 @@ func (s *Shell) buildContent() *gtk.Box {
 	s.validate.ConnectClicked(func() { s.validateDocument() })
 	header.Append(s.validate)
 	s.cancel = gtk.NewButtonWithLabel("Cancel")
+	s.cancel.SetActionName("app.cancel")
 	s.cancel.SetSensitive(false)
 	s.cancel.SetTooltipText("Cancel the active file operation")
 	s.cancel.ConnectClicked(func() {
-		s.mu.Lock()
-		stop := s.stopJob
-		s.mu.Unlock()
-		if stop != nil {
-			stop()
-		}
+		s.cancelJob()
 	})
 	header.Append(s.cancel)
 	root.Append(header)
@@ -305,4 +303,13 @@ func (s *Shell) setJob(cancel context.CancelFunc) {
 
 func (s *Shell) clearJob() {
 	s.setJob(nil)
+}
+
+func (s *Shell) cancelJob() {
+	s.mu.Lock()
+	stop := s.stopJob
+	s.mu.Unlock()
+	if stop != nil {
+		stop()
+	}
 }

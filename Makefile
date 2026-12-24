@@ -19,6 +19,6 @@ coverage-check:
 	go test ./internal/compat -run 'Test(PilotFixtureManifest|M2CoverageMatrixIsComplete)'
 
 gtk-check:
-	go test -tags gtk ./internal/ui ./cmd/chirp
+	go test ./internal/ui ./cmd/chirp
 
 check: fmt-check vet test
