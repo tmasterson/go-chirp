@@ -207,6 +207,11 @@ func NewBuiltinRegistry() *Registry {
 		}, Probe: filenameProbe{extension: ".img", basename: "Baofeng_UV-5R.img"},
 			ImageCodec: uv5rCodec{}, Protocol: uv5rProtocol{}, Adapter: uv5rAdapter{}},
 		{Descriptor: Descriptor{
+			Identity: radio.Identity{Vendor: "Baofeng", Model: "UV-6"},
+			Formats:  []string{"img"},
+		}, Probe: filenameProbe{extension: ".img", basename: "Baofeng_UV-6.img"},
+			ImageCodec: uv6Codec{}, Protocol: uv6Protocol{}, Adapter: uv6Adapter{}},
+		{Descriptor: Descriptor{
 			Identity: radio.Identity{Vendor: "Yaesu", Model: "FTM-300DR"},
 			Formats:  []string{"img"},
 		}, Probe: filenameProbe{extension: ".img", basename: "Yaesu_FTM-300DR.img"},

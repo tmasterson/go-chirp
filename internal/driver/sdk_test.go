@@ -31,7 +31,7 @@ func TestBuiltinRegistryIsStableAndRanksExactMatches(t *testing.T) {
 func TestRegistryReportsAmbiguityAndNoMatch(t *testing.T) {
 	registry := NewBuiltinRegistry()
 	detection, err := registry.Detect(context.Background(), ProbeInput{Name: "image.img"})
-	if !errors.Is(err, ErrAmbiguous) || len(detection.Candidates) != 3 {
+	if !errors.Is(err, ErrAmbiguous) || len(detection.Candidates) != 4 {
 		t.Fatalf("detection = %#v, error = %v", detection, err)
 	}
 	_, err = registry.Detect(context.Background(), ProbeInput{Name: "image.bin"})

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=CHIRP
+Comment=Program amateur radios and edit radio memories
+Exec=chirp %F
+Icon=com.chirpmyradio.chirp
+Terminal=false
+Type=Application
+Categories=HamRadio;Utility;
+MimeType=application/x-chirp-image;text/csv;
+StartupNotify=true

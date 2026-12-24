@@ -1,0 +1,26 @@
+name: chirp-go
+version: "0.1"
+summary: Accessible amateur radio programming
+description: |
+  CHIRP Go GTK and terminal clients with the Python client retained as fallback.
+base: core24
+confinement: strict
+grade: devel
+
+apps:
+  chirp:
+    command: bin/chirp
+    plugs: [home, network, removable-media, raw-usb, serial-port]
+  chirpc:
+    command: bin/chirpc
+    plugs: [home, network, removable-media, raw-usb, serial-port]
+
+parts:
+  chirp-go:
+    plugin: go
+    source: .
+    build-packages: [libgtk-4-dev, libgirepository1.0-dev]
+    build-snaps: [go/1.24/stable]
+    override-build: |
+      go build -trimpath -o "$CRAFT_PART_INSTALL/bin/chirp" ./cmd/chirp
+      go build -trimpath -o "$CRAFT_PART_INSTALL/bin/chirpc" ./cmd/chirpc

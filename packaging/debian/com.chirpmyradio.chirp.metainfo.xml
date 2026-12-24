@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.chirpmyradio.chirp</id>
+  <name>CHIRP</name>
+  <summary>Program amateur radios and edit radio memories</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>CHIRP provides accessible GTK and terminal clients for amateur radio memory management.</p>
+  </description>
+  <launchable type="desktop-id">com.chirpmyradio.chirp.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+</component>

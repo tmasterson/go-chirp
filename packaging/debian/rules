@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p debian/chirp-go/usr/bin
+	go build -trimpath -ldflags="-s -w" -o debian/chirp-go/usr/bin/chirp ./cmd/chirp
+	go build -trimpath -ldflags="-s -w" -o debian/chirp-go/usr/bin/chirpc ./cmd/chirpc
+
+override_dh_auto_install:
+	install -D -m 0644 packaging/debian/com.chirpmyradio.chirp.desktop \
+		debian/chirp-go/usr/share/applications/com.chirpmyradio.chirp.desktop
+	install -D -m 0644 packaging/debian/com.chirpmyradio.chirp.metainfo.xml \
+		debian/chirp-go/usr/share/metainfo/com.chirpmyradio.chirp.metainfo.xml

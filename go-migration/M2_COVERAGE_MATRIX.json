@@ -20,6 +20,16 @@
     "limitation": "Auxiliary firmware/settings areas are preserved but not edited."
   },
   {
+    "driver_id": "Baofeng_UV-6",
+    "fixture": "tests/images/Baofeng_UV-5R.img",
+    "detection": true,
+    "memory_decode": true,
+    "memory_edit": true,
+    "round_trip": true,
+    "live_protocol": true,
+    "limitation": "UV-6 family protocol is migrated; hardware validation is limited to the M0 capture and auxiliary settings are not edited."
+  },
+  {
     "driver_id": "Yaesu_FTM-300DR",
     "fixture": "tests/images/Yaesu_FTM-300DR.img",
     "detection": true,

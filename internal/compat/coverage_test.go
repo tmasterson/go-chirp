@@ -22,8 +22,8 @@ func TestM2CoverageMatrixIsComplete(t *testing.T) {
 	if err := json.Unmarshal(data, &rows); err != nil {
 		t.Fatal(err)
 	}
-	if len(rows) != 4 {
-		t.Fatalf("coverage rows = %d, want 4", len(rows))
+	if len(rows) != 5 {
+		t.Fatalf("coverage rows = %d, want 5", len(rows))
 	}
 	for _, row := range rows {
 		if row.DriverID == "" || row.Fixture == "" {

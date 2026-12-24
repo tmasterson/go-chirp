@@ -1,0 +1,23 @@
+app-id: com.chirpmyradio.chirp
+runtime: org.gnome.Platform
+runtime-version: "48"
+sdk: org.gnome.Sdk
+command: chirp
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=serial
+  - --filesystem=home
+  - --share=network
+modules:
+  - name: chirp-go
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 chirp /app/bin/chirp
+      - install -Dm755 chirpc /app/bin/chirpc
+    sources:
+      - type: file
+        path: chirp
+      - type: file
+        path: chirpc

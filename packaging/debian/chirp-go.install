@@ -1,0 +1,2 @@
+packaging/debian/com.chirpmyradio.chirp.desktop usr/share/applications
+packaging/debian/com.chirpmyradio.chirp.metainfo.xml usr/share/metainfo

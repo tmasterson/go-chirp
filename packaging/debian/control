@@ -1,0 +1,17 @@
+Source: chirp-go
+Section: hamradio
+Priority: optional
+Maintainer: CHIRP contributors <chirp-devel@example.invalid>
+Build-Depends: debhelper-compat (= 13), golang-go, libgtk-4-dev, libgirepository1.0-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: chirp-go
+Version: 0.1.0
+Architecture: any
+Maintainer: CHIRP contributors <chirp-devel@example.invalid>
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: orca
+Description: amateur radio programming tool (Go GTK client)
+ CHIRP Go provides a GTK4 memory editor and a terminal client for
+ programming supported amateur radios and editing CHIRP images.

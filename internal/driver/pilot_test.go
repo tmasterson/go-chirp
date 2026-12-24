@@ -147,3 +147,40 @@ func TestUV5RAdapterEditsMemory(t *testing.T) {
 		t.Fatalf("edited memory = %#v", memories[0])
 	}
 }
+
+func TestUV6ImageAndProtocolFamilyVariant(t *testing.T) {
+	data, err := os.ReadFile("../../tests/images/Baofeng_UV-5R.img")
+	if err != nil {
+		t.Fatal(err)
+	}
+	implementation := NewBuiltinRegistry().drivers[uv6ID]
+	image, err := implementation.ImageCodec.Decode(context.Background(), data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	memories, err := implementation.Adapter.DecodeMemories(image)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(memories) != 128 || memories[0].FrequencyHz != 146000000 {
+		t.Fatalf("decoded UV-6 family memory = %#v", memories[0])
+	}
+
+	reads := [][]byte{{0x06}, {'B', 'F', '1', 0x01, 0x02, 0x03, 0x04, 0x05,
+		0x06, 0x07, 0x08, 0xdd}, {0x06}}
+	for address := 0x0008; address < uv5rImageMin; address += 0x40 {
+		if address != 0x0008 {
+			reads = append(reads, []byte{0x06})
+		}
+		reads = append(reads, []byte{'X', byte(address >> 8), byte(address), 0x40},
+			make([]byte, 0x40))
+	}
+	transport := serial.NewFakeTransport(reads...)
+	downloaded, err := implementation.Protocol.Download(context.Background(), transport)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if downloaded.DriverID != uv6ID || len(downloaded.Payload) != uv5rImageMin {
+		t.Fatalf("downloaded UV-6 image = %#v", downloaded)
+	}
+}
