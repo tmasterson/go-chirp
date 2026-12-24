@@ -5,8 +5,10 @@
 
 override_dh_auto_build:
 	mkdir -p debian/chirp-go/usr/bin
-	go build -trimpath -ldflags="-s -w" -o debian/chirp-go/usr/bin/chirp ./cmd/chirp
-	go build -trimpath -ldflags="-s -w" -o debian/chirp-go/usr/bin/chirpc ./cmd/chirpc
+	go build -trimpath -ldflags="-s -w" -o debian/chirp-go/usr/bin/chirp-go ./cmd/chirp
+	go build -trimpath -ldflags="-s -w" -o debian/chirp-go/usr/bin/chirpc-go ./cmd/chirpc
+	install -m 0755 packaging/chirp debian/chirp-go/usr/bin/chirp
+	install -m 0755 packaging/chirpc debian/chirp-go/usr/bin/chirpc
 
 override_dh_auto_install:
 	install -D -m 0644 packaging/debian/com.chirpmyradio.chirp.desktop \

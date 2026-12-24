@@ -3,7 +3,8 @@
 ## Debian-family package
 
 The native package metadata is under `packaging/debian/`. It installs the GTK
-client as `chirp`, the terminal client as `chirpc`, a desktop entry, and
+client as `chirp-go` behind the `chirp` dispatcher, the terminal client as
+`chirpc-go` behind the `chirpc` launcher, a desktop entry, and
 AppStream metadata. The upgrade path is file-compatible: existing CHIRP image
 and CSV files remain user-owned data and are never rewritten during install.
 Crash reports are written with mode 0600 under

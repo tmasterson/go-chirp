@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+go_client=${CHIRP_GO_CLIENT:-chirp-go}
+python_client=${CHIRP_PYTHON_CLIENT:-chirp-python}
+
+if [ "${CHIRP_FORCE_PYTHON:-0}" = 1 ]; then
+	exec "$python_client" "$@"
+fi
+
+for argument in "$@"; do
+	case "$argument" in
+		*.csv|*.CSV|Baofeng_UV-5R.img|Baofeng_UV-6.img)
+			exec "$go_client" "$@"
+			;;
+	esac
+done
+
+if command -v "$python_client" >/dev/null 2>&1; then
+	exec "$python_client" "$@"
+fi
+
+echo "No Go driver is available for this input and the Python fallback was not found." >&2
+echo "Install CHIRP's Python client or set CHIRP_PYTHON_CLIENT to its executable." >&2
+exit 1

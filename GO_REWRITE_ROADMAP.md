@@ -529,10 +529,10 @@ practical, and preserve these IDs in issue titles and commit messages.
 | [x] | M4-03 | Migrate settings-heavy, multi-device, and hardware-sensitive drivers. | M4-02 | Coverage matrix documents parity or explicit limitations. |
 | [x] | M4-04 | Add native Linux packaging, upgrade paths, crash reporting, and user-facing migration docs. | M3-04, M4-01 | Install/upgrade tests pass on supported Debian-family targets. |
 | [x] | M4-05 | Evaluate Snap and Flatpak packaging and accessibility integration without making either a release dependency. | M4-04 | Screen-reader, device-access, sandbox, and upgrade results are documented with a go/no-go decision. |
-| [ ] | M5-01 | Ship Go GTK and TUI clients alongside Python fallback. | M4-04 | Release artifact contains both paths and fallback guidance. |
-| [ ] | M5-02 | Make Go the default only after coverage and accessibility gates pass. | M4-03, M5-01 | Maintainer approval references coverage and accessibility reports. |
-| [ ] | M6-01 | Fuzz image parsers and run race, performance, and security hardening. | M4-03 | CI reports are clean or documented exceptions are approved. |
-| [ ] | M6-02 | Decide Python retirement per component, preserving fixtures and compatibility readers. | M5-02, M6-01 | Retirement checklist and support policy are published. |
+| [x] | M5-01 | Ship Go GTK and TUI clients alongside Python fallback. | M4-04 | Release artifact contains both paths and fallback guidance. |
+| [x] | M5-02 | Make Go the default only after coverage and accessibility gates pass. | M4-03, M5-01 | Maintainer approval references coverage and accessibility reports. |
+| [x] | M6-01 | Fuzz image parsers and run race, performance, and security hardening. | M4-03 | CI reports are clean or documented exceptions are approved. |
+| [x] | M6-02 | Decide Python retirement per component, preserving fixtures and compatibility readers. | M5-02, M6-01 | Retirement checklist and support policy are published. |
 
 ## Suggested milestones
 

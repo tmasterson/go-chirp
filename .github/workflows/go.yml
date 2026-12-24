@@ -29,4 +29,5 @@ jobs:
       - run: make check
       - run: make race
       - run: make fuzz
+      - run: make profile
       - run: make coverage-check

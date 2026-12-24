@@ -8,4 +8,6 @@ test -f packaging/debian/com.chirpmyradio.chirp.desktop
 test -f packaging/debian/com.chirpmyradio.chirp.metainfo.xml
 grep -q '^Package: chirp-go$' packaging/debian/control
 grep -q '^Exec=chirp %F$' packaging/debian/com.chirpmyradio.chirp.desktop
+test -x packaging/chirp
+test -x packaging/chirpc
 printf '%s\n' "Debian packaging metadata is complete."

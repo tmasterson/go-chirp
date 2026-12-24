@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0",
+  "clients": [
+    {
+      "name": "chirp-go",
+      "role": "GTK4 client for migrated pilot formats",
+      "artifact": "usr/bin/chirp-go"
+    },
+    {
+      "name": "chirpc-go",
+      "role": "terminal client",
+      "artifact": "usr/bin/chirpc-go"
+    },
+    {
+      "name": "chirp-python",
+      "role": "fallback GTK client for unported drivers",
+      "artifact": "Python CHIRP distribution"
+    },
+    {
+      "name": "chirpc-python",
+      "role": "fallback Python CLI for unported drivers",
+      "artifact": "Python CHIRP distribution"
+    },
+    {
+      "name": "chirp",
+      "role": "format-aware Go/Python dispatcher",
+      "artifact": "usr/bin/chirp"
+    },
+    {
+      "name": "chirpc",
+      "role": "Go CLI launcher",
+      "artifact": "usr/bin/chirpc"
+    }
+  ],
+  "fallback": {
+    "environment": "CHIRP_FORCE_PYTHON=1",
+    "python_client": "CHIRP_PYTHON_CLIENT",
+    "python_cli": "CHIRP_PYTHON_CLI"
+  }
+}

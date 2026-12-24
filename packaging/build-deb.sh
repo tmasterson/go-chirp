@@ -10,8 +10,10 @@ root="$work/root"
 mkdir -p "$root/DEBIAN" "$root/usr/bin" "$root/usr/share/applications" \
 	"$root/usr/share/metainfo"
 
-go build -trimpath -ldflags="-s -w" -o "$root/usr/bin/chirp" ./cmd/chirp
-go build -trimpath -ldflags="-s -w" -o "$root/usr/bin/chirpc" ./cmd/chirpc
+go build -trimpath -ldflags="-s -w" -o "$root/usr/bin/chirp-go" ./cmd/chirp
+go build -trimpath -ldflags="-s -w" -o "$root/usr/bin/chirpc-go" ./cmd/chirpc
+cp packaging/chirp "$root/usr/bin/chirp"
+cp packaging/chirpc "$root/usr/bin/chirpc"
 cp packaging/debian/com.chirpmyradio.chirp.desktop "$root/usr/share/applications/"
 cp packaging/debian/com.chirpmyradio.chirp.metainfo.xml "$root/usr/share/metainfo/"
 
