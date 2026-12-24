@@ -127,6 +127,11 @@ func (r *Registry) List() []Descriptor {
 	return descriptors
 }
 
+func (r *Registry) Get(id string) (Implementation, bool) {
+	implementation, ok := r.drivers[id]
+	return implementation, ok
+}
+
 type Candidate struct {
 	DriverID string `json:"driver_id"`
 	Score    int    `json:"score"`
@@ -204,11 +209,15 @@ func NewBuiltinRegistry() *Registry {
 		{Descriptor: Descriptor{
 			Identity: radio.Identity{Vendor: "Yaesu", Model: "FTM-300DR"},
 			Formats:  []string{"img"},
-		}, Probe: filenameProbe{extension: ".img", basename: "Yaesu_FTM-300DR.img"}},
+		}, Probe: filenameProbe{extension: ".img", basename: "Yaesu_FTM-300DR.img"},
+			ImageCodec: opaquePilotCodec{driverID: ftm300ID, minSize: 0x18000},
+			Adapter:    opaquePilotAdapter{driverID: ftm300ID}},
 		{Descriptor: Descriptor{
 			Identity: radio.Identity{Vendor: "Yaesu", Model: "FTM-350"},
 			Formats:  []string{"img"},
-		}, Probe: filenameProbe{extension: ".img", basename: "Yaesu_FTM-350.img"}},
+		}, Probe: filenameProbe{extension: ".img", basename: "Yaesu_FTM-350.img"},
+			ImageCodec: opaquePilotCodec{driverID: ftm350ID, minSize: 0x10080},
+			Adapter:    opaquePilotAdapter{driverID: ftm350ID, subDevices: true}},
 	}
 	for _, implementation := range builtins {
 		if err := registry.Register(implementation); err != nil {

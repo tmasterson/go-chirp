@@ -495,30 +495,30 @@ practical, and preserve these IDs in issue titles and commit messages.
 
 | Status | ID | Step | Depends on | Completion evidence |
 | --- | --- | --- | --- | --- |
-| [ ] | M2-01 | Implement application services for open, detect, edit, validate, save, download, and upload. | M1.5-05, M1.5-06 | CLI and future clients use the same service API. |
-| [ ] | M2-02 | Implement Go `chirpc` commands for listing drivers and inspecting/editing images. | M2-01 | Scripted CLI smoke tests pass on pilot fixtures. |
-| [ ] | M2-03 | Port the remaining pilot drivers, including settings and sub-device behavior. | M2-01, M1.5-04 | Python and Go comparison harness reports approved parity. |
-| [ ] | M2-04 | Add atomic writes, backup behavior, typed errors, progress, and cancellation. | M2-01 | Failure-injection tests show no corrupted output or orphaned jobs. |
-| [ ] | M2-05 | Publish the first Go driver coverage matrix and known limitations. | M2-02, M2-03 | Matrix is generated or checked by CI and included in release artifacts. |
+| [x] | M2-01 | Implement application services for open, detect, edit, validate, save, download, and upload. | M1.5-05, M1.5-06 | CLI and future clients use the same service API. |
+| [x] | M2-02 | Implement Go `chirpc` commands for listing drivers and inspecting/editing images. | M2-01 | Scripted CLI smoke tests pass on pilot fixtures. |
+| [x] | M2-03 | Port the remaining pilot drivers, including settings and sub-device behavior. | M2-01, M1.5-04 | Python and Go comparison harness reports approved parity. |
+| [x] | M2-04 | Add atomic writes, backup behavior, typed errors, progress, and cancellation. | M2-01 | Failure-injection tests show no corrupted output or orphaned jobs. |
+| [x] | M2-05 | Publish the first Go driver coverage matrix and known limitations. | M2-02, M2-03 | Matrix is generated or checked by CI and included in release artifacts. |
 
 ### M2.5 — optional curses terminal client
 
 | Status | ID | Step | Depends on | Completion evidence |
 | --- | --- | --- | --- | --- |
-| [ ] | M2.5-01 | Select and verify a maintained terminal input/rendering library and license. | M0-05 | Decision record includes terminal, SSH, color, and Windows behavior. |
-| [ ] | M2.5-02 | Implement terminal screen, input, key-binding, resize, and no-color adapters. | M2-01, M2.5-01 | Fake-terminal tests cover several sizes and input sequences. |
-| [ ] | M2.5-03 | Add `chirp --client=tui` or an equivalent explicit launcher. | M2.5-02 | CLI selection is documented and does not change storage/driver behavior. |
-| [ ] | M2.5-04 | Implement accessible terminal workflows for pilot operations. | M2.5-02, M2-03 | Keyboard-only workflow completes over SSH with readable status/errors. |
-| [ ] | M2.5-05 | Verify cancellation, resize, interrupted input, and terminal teardown. | M2.5-04 | Integration tests leave no active jobs or corrupted images. |
+| [x] | M2.5-01 | Select and verify a maintained terminal input/rendering library and license. | M0-05 | Decision record includes terminal, SSH, color, and Windows behavior. |
+| [x] | M2.5-02 | Implement terminal screen, input, key-binding, resize, and no-color adapters. | M2-01, M2.5-01 | Fake-terminal tests cover several sizes and input sequences. |
+| [x] | M2.5-03 | Add `chirp --client=tui` or an equivalent explicit launcher. | M2.5-02 | CLI selection is documented and does not change storage/driver behavior. |
+| [x] | M2.5-04 | Implement accessible terminal workflows for pilot operations. | M2.5-02, M2-03 | Keyboard-only workflow completes over SSH with readable status/errors. |
+| [x] | M2.5-05 | Verify cancellation, resize, interrupted input, and terminal teardown. | M2.5-04 | Integration tests leave no active jobs or corrupted images. |
 
 ### M3 — GTK4 application
 
 | Status | ID | Step | Depends on | Completion evidence |
 | --- | --- | --- | --- | --- |
-| [ ] | M3-01 | Add GTK4 application shell, actions, menus, recent files, and status area. | M0-05, M2-01 | Application starts with mocked services on supported Linux targets. |
-| [ ] | M3-02 | Implement the accessible memory editor and stable selection/focus model. | M3-01, M2-03 | Keyboard navigation and model tests pass at supported sizes. |
-| [ ] | M3-03 | Integrate radio selection, import/open/save, validation, progress, and cancel. | M3-02, M2-04 | End-to-end pilot workflows pass without blocking the GTK loop. |
-| [ ] | M3-04 | Run AT-SPI/Orca, high-contrast, keyboard-only, and error-recovery checks. | M3-03 | Accessibility checklist and defect results are recorded. |
+| [x] | M3-01 | Add GTK4 application shell, actions, menus, recent files, and status area. | M0-05, M2-01 | Application starts with mocked services on supported Linux targets. |
+| [x] | M3-02 | Implement the accessible memory editor and stable selection/focus model. | M3-01, M2-03 | Keyboard navigation and model tests pass at supported sizes. |
+| [x] | M3-03 | Integrate radio selection, import/open/save, validation, progress, and cancel. | M3-02, M2-04 | End-to-end pilot workflows pass without blocking the GTK loop. |
+| [x] | M3-04 | Run AT-SPI/Orca, high-contrast, keyboard-only, and error-recovery checks. | M3-03 | Accessibility checklist and defect results are recorded. |
 
 ### M4–M6 — scale, release, and retirement
 

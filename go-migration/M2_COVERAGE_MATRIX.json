@@ -1,0 +1,42 @@
+[
+  {
+    "driver_id": "Generic_CSV",
+    "fixture": "tests/images/Generic_CSV.csv",
+    "detection": true,
+    "memory_decode": true,
+    "memory_edit": true,
+    "round_trip": true,
+    "live_protocol": false,
+    "limitation": "Canonical CSV output does not preserve comments or unknown columns."
+  },
+  {
+    "driver_id": "Baofeng_UV-5R",
+    "fixture": "tests/images/Baofeng_UV-5R.img",
+    "detection": true,
+    "memory_decode": true,
+    "memory_edit": true,
+    "round_trip": true,
+    "live_protocol": true,
+    "limitation": "Auxiliary firmware/settings areas are preserved but not edited."
+  },
+  {
+    "driver_id": "Yaesu_FTM-300DR",
+    "fixture": "tests/images/Yaesu_FTM-300DR.img",
+    "detection": true,
+    "memory_decode": false,
+    "memory_edit": false,
+    "round_trip": true,
+    "live_protocol": false,
+    "limitation": "Memory/settings decoding remains a later parity task."
+  },
+  {
+    "driver_id": "Yaesu_FTM-350",
+    "fixture": "tests/images/Yaesu_FTM-350.img",
+    "detection": true,
+    "memory_decode": false,
+    "memory_edit": false,
+    "round_trip": true,
+    "live_protocol": false,
+    "limitation": "Left/right boundary is exposed; memory/settings decoding remains a later parity task."
+  }
+]
