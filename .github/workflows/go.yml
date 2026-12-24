@@ -26,6 +26,13 @@ jobs:
         with:
           go-version-file: go.mod
           check-latest: true
+      - name: Install GTK4 build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes \
+            libgtk-4-dev \
+            libgirepository1.0-dev \
+            pkg-config
       - run: make check
       - run: make race
       - run: make fuzz
