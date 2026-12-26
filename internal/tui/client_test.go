@@ -49,6 +49,30 @@ func TestSimulationScreenResizeInputAndNoColor(t *testing.T) {
 	}
 }
 
+func TestSelectedRowOwnsHighlightAndCursor(t *testing.T) {
+	screen := tcell.NewSimulationScreen("UTF-8")
+	if err := screen.Init(); err != nil {
+		t.Fatal(err)
+	}
+	defer screen.Fini()
+
+	model := testModel()
+	model.Selected = 1
+	client := &Client{Screen: screen, Model: model, NoColor: true}
+	client.draw()
+
+	cursorX, cursorY, visible := screen.GetCursor()
+	if cursorX != 0 || cursorY != 3 || !visible {
+		t.Fatalf("cursor = (%d, %d, %t), want (0, 3, true)", cursorX, cursorY, visible)
+	}
+	cells, width, _ := screen.GetContents()
+	selectedStyle := cells[3*width].Style
+	unselectedStyle := cells[2*width].Style
+	if selectedStyle == unselectedStyle {
+		t.Fatal("selected row does not have a distinct style")
+	}
+}
+
 func TestCancellationLeavesRun(t *testing.T) {
 	screen := tcell.NewSimulationScreen("UTF-8")
 	ctx, cancel := context.WithCancel(context.Background())

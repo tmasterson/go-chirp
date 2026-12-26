@@ -534,6 +534,54 @@ practical, and preserve these IDs in issue titles and commit messages.
 | [x] | M6-01 | Fuzz image parsers and run race, performance, and security hardening. | M4-03 | CI reports are clean or documented exceptions are approved. |
 | [x] | M6-02 | Decide Python retirement per component, preserving fixtures and compatibility readers. | M5-02, M6-01 | Retirement checklist and support policy are published. |
 
+### M7 — complete memory and settings editing
+
+The current GTK and TUI clients are pilot shells. M7 makes them usable as
+editors by exposing the common memory fields first, then driver-specific fields
+only when the selected radio advertises support.
+
+GTK and TUI are required to remain feature-equivalent. A capability may not be
+implemented only in one client; both clients must expose every supported
+operation through the shared application services, with client-appropriate
+controls and key bindings.
+
+| Status | ID | Step | Depends on | Completion evidence |
+| --- | --- | --- | --- | --- |
+| [ ] | M7-01 | Extend the shared editor model and application service for all common memory fields: frequency, name, mode, duplex, offset, tones, DTCS, power, skip, comment, and empty-channel state. | M2-01, M6-02 | Field-level edit, validation, undo/revert, dirty-state, and round-trip tests pass for every pilot format. |
+| [ ] | M7-02 | Add GTK controls for all supported common memory fields with feature-driven visibility, typed validation, and accessible labels. | M7-01, M3-04 | Keyboard and screen-reader workflows edit, validate, revert, and save a complete pilot memory. |
+| [ ] | M7-03 | Add TUI forms, key bindings, field navigation, and no-color rendering for the same common memory fields. | M7-01, M2.5-05 | Fake-terminal tests and an SSH workflow demonstrate parity with GTK service results. |
+| [ ] | M7-04 | Add shared settings editing and per-driver settings presentation for settings that are decoded and safely encodable. | M7-01, M4-03 | Settings edit/validate/round-trip tests pass, with unsupported settings shown explicitly as read-only. |
+| [ ] | M7-05 | Add batch memory operations, import/export, and explicit save/revert behavior without losing unknown vendor bytes. | M7-01–04 | Failure-injection and golden-image tests show edits are atomic and preserve unsupported data in both clients. |
+| [ ] | M7-06 | Add a GTK/TUI feature-parity matrix covering open, detect, radio and port selection, memory/settings editing, validation, import/export, save, download, upload, progress, cancel, and error recovery. | M7-01–05 | CI and client tests reject an operation that is available in only one interface. |
+
+### M8 — radio and serial-port workflows
+
+| Status | ID | Step | Depends on | Completion evidence |
+| --- | --- | --- | --- | --- |
+| [ ] | M8-01 | Implement serial-port discovery and a shared port configuration model with platform-specific names, permissions, and connection errors. | M1-04, M7-01 | Fake and host-level tests cover discovery, unavailable ports, permissions, and cancellation. |
+| [ ] | M8-02 | Add explicit vendor/model/variant selection plus automatic detection as a selectable alternative. | M1.5-02, M8-01 | GTK and TUI can list supported radios, explain probe failures, and retain the user selection through the shared service. |
+| [ ] | M8-03 | Add guided download and upload workflows for the selected radio and port, including confirmation, backup, progress, cancellation, and recovery. | M2-04, M8-01–02 | GTK and TUI complete the same fake-transport workflows without blocking and never upload without explicit confirmation. |
+| [ ] | M8-04 | Add radio/session status, reconnect, and multi-device/sub-device selection where the driver supports it. | M4-03, M8-02 | UV-6 and Yaesu multi-device tests cover selection, status, and safe cancellation. |
+| [ ] | M8-05 | Document and test serial permissions, device access, and physical-radio safety procedures on supported platforms. | M8-03 | Manual test report and package/device-access checks are recorded. |
+
+### M9 — driver parity and broader coverage
+
+| Status | ID | Step | Depends on | Completion evidence |
+| --- | --- | --- | --- | --- |
+| [ ] | M9-01 | Complete decoded and encoded memory/settings parity for the Generic CSV and Baofeng UV-5R/UV-6 families. | M7-04, M8-03 | Python-vs-Go comparison, golden round trips, and live protocol traces meet the approved parity threshold. |
+| [ ] | M9-02 | Replace Yaesu raw-preserving pilot adapters with editable memory/settings adapters, including FTM-300DR and FTM-350 sub-devices. | M7-04, M8-04 | Field-level parity, checksums, multi-device tests, and documented hardware validation pass. |
+| [ ] | M9-03 | Prioritize and migrate the next driver families using coverage, user demand, and protocol risk, retaining Python fallback for incomplete families. | M9-01–02 | Published priority list, representative fixtures, and per-family limitations are checked in. |
+| [ ] | M9-04 | Add generated capability matrices so GTK, TUI, CLI, and validation expose the same supported fields for each driver. | M7-02–04, M9-01–03 | CI rejects capability drift between adapters and clients. |
+
+### M10 — production editor release
+
+| Status | ID | Step | Depends on | Completion evidence |
+| --- | --- | --- | --- | --- |
+| [ ] | M10-01 | Run complete GTK accessibility, keyboard-only, high-contrast, and error-recovery validation across the full editor workflow. | M7-02, M7-06, M8-03, M9-04 | Updated AT-SPI/Orca checklist covers every feature-parity operation, including editing, radio selection, serial errors, upload confirmation, and recovery. |
+| [ ] | M10-02 | Run complete TUI accessibility and terminal compatibility validation over local terminals and SSH. | M7-03, M7-06, M8-03, M9-04 | Fake-terminal, narrow-screen, no-color, interrupted-input, and real SSH reports cover the same feature set as GTK. |
+| [ ] | M10-03 | Validate package upgrades, backups, crash reporting, and migration behavior for full editing and live-radio workflows. | M8-03, M9-04 | Debian/package and regression suites pass without modifying user files unexpectedly. |
+| [ ] | M10-04 | Publish the full editor support matrix and revise Python retirement decisions by driver family. | M9-03, M10-01–03 | Release documentation identifies complete, limited, and Python-fallback driver families. |
+
 ## Suggested milestones
 
 | Milestone | Outcome |
@@ -547,24 +595,24 @@ practical, and preserve these IDs in issue titles and commit messages.
 | M4 | First production-ready Go release with documented driver coverage |
 | M5 | Majority driver-family migration and Go default application |
 | M6 | Python retirement decision based on coverage, accessibility, and support data |
+| M7 | Complete feature-equivalent memory/settings editing and application workflows in GTK and TUI |
+| M8 | Select serial ports and radios; support safe download/upload workflows in both clients |
+| M9 | Expand driver parity and expose capability-driven fields consistently |
+| M10 | Release-ready full editor with accessibility, packaging, and fallback gates |
 
 Each milestone should be delivered as independently reviewable vertical slices,
 not as a large branch that leaves the application unusable for months.
 
 ## Immediate next actions
 
-1. Create a driver inventory from `chirp/directory.py`, `chirp/drivers/`, and
-   `tests/images/`.
-2. Select the four pilot drivers and record their current Python test commands
-   and golden outputs.
-3. Add the Go module and compatibility harness without changing runtime
-   behavior.
-4. Define the shared application-service API and prototype one terminal
-   memory editor backed by mocked services.
-5. Prototype one accessible GTK4 memory editor backed by the same services.
-6. Validate binding licensing, native Linux packaging, AT-SPI/Orca behavior,
-   terminal accessibility, and Windows/macOS support before committing to a
-   long-term release plan; defer Snap/Flatpak until M4-05.
+1. Start M7-01 by enumerating the common memory fields already decoded by each
+   pilot adapter and the fields that require driver work.
+2. Implement one complete editable memory form in GTK and TUI against the same
+   service API, using Generic CSV as the first end-to-end reference.
+3. Define the serial-port and explicit-radio selection interfaces before adding
+   platform-specific discovery code.
+4. Build the GTK/TUI feature-parity matrix before marking any M7 or M8 feature
+   complete; keep Python fallback enabled for unsupported driver capabilities.
 
 ## Tracking rules
 
@@ -575,3 +623,5 @@ not as a large branch that leaves the application unusable for months.
   recording the accepted exception.
 - Review the tracker at each milestone release and split any item that cannot
   be completed and reviewed independently.
+- Do not mark a client feature complete until the equivalent operation works in
+  both GTK and TUI through the shared application-service API.

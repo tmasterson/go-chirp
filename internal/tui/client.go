@@ -129,12 +129,19 @@ func (c *Client) draw() {
 	c.write(0, 1, tcell.StyleDefault, "Up/Down or j/k: select   q/Esc: quit")
 	for index, memory := range c.Model.Memories {
 		prefix := " "
+		rowStyle := tcell.StyleDefault
 		if index == c.Model.Selected {
 			prefix = ">"
+			rowStyle = c.selectedStyle()
 		}
 		line := fmt.Sprintf("%s %d %-12s %dHz %s",
 			prefix, memory.Number, memory.Name, memory.FrequencyHz, memory.Mode)
-		c.write(0, index+2, tcell.StyleDefault, line)
+		c.writeRow(index+2, rowStyle, line)
+	}
+	if c.Model.Selected >= 0 && c.Model.Selected < len(c.Model.Memories) {
+		c.Screen.ShowCursor(0, c.Model.Selected+2)
+	} else {
+		c.Screen.HideCursor()
 	}
 	statusLine := c.Model.Status
 	if statusLine == "" {
@@ -142,6 +149,32 @@ func (c *Client) draw() {
 	}
 	c.write(0, len(c.Model.Memories)+3, tcell.StyleDefault, statusLine)
 	c.Screen.Show()
+}
+
+func (c *Client) selectedStyle() tcell.Style {
+	if c.NoColor {
+		return tcell.StyleDefault.Reverse(true)
+	}
+	return tcell.StyleDefault.Foreground(tcell.ColorBlack).
+		Background(tcell.ColorLightCyan).
+		Bold(true)
+}
+
+func (c *Client) writeRow(y int, style tcell.Style, text string) {
+	width, _ := c.Screen.Size()
+	if width < 1 {
+		return
+	}
+	runes := []rune(text)
+	if len(runes) > width {
+		runes = runes[:width]
+	}
+	for x, character := range runes {
+		c.Screen.SetContent(x, y, character, nil, style)
+	}
+	for x := len(runes); x < width; x++ {
+		c.Screen.SetContent(x, y, ' ', nil, style)
+	}
 }
 
 func (c *Client) write(x, y int, style tcell.Style, text string) {
