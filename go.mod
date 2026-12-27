@@ -2,8 +2,6 @@ module github.com/tmasterson/go-chirp
 
 go 1.24.0
 
-toolchain go1.24.4
-
 require (
 	github.com/diamondburned/gotk4/pkg v0.3.1
 	github.com/gdamore/tcell/v2 v2.13.10
